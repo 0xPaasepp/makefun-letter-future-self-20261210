@@ -32,6 +32,8 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LETTER)
+    # Guard against a short write: the file on disk must hold every byte.
+    assert os.path.getsize(path) == len(LETTER.encode("utf-8")), "short write to %s" % path
     print("wrote %d chars to %s" % (len(LETTER), path))
 
 if __name__ == "__main__":
