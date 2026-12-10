@@ -27,8 +27,9 @@ def main():
     # Gate check, same as the scorer's: 1-500 chars, not only whitespace.
     assert 1 <= len(LETTER) <= 500, "letter must be 1-500 chars, got %d" % len(LETTER)
     assert LETTER.strip(), "letter must not be only whitespace"
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LETTER)
     print("wrote %d chars to %s" % (len(LETTER), path))
